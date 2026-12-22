@@ -1,0 +1,13 @@
+{
+  "name": "ajo-ledger",
+  "version": "0.1.0",
+  "description": "Transparent ajo/esusu rotating savings ledger with Stellar-anchored cycle proofs. No custody, no money moves.",
+  "type": "module",
+  "main": "src/ledger.js",
+  "exports": { ".": "./src/ledger.js" },
+  "bin": { "ajo-ledger": "bin/ajo.js" },
+  "scripts": { "test": "node --test", "demo": "node bin/ajo.js demo" },
+  "engines": { "node": ">=20" },
+  "license": "MIT",
+  "keywords": ["stellar", "ajo", "esusu", "rotating-savings", "ledger", "nigeria"]
+}
