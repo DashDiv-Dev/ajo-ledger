@@ -65,6 +65,30 @@ npm run demo
 npm test
 ```
 
+### Save and review a group
+
+The CLI uses the same JSON shape as `createGroup`. From a checkout, replace
+`ajo-ledger` below with `node bin/ajo.js`. For example, in a POSIX shell:
+
+```sh
+echo '{"name":"Example","members":["Member A","Member B"],"contributionKobo":1000,"cycleDays":7,"contributions":[]}' | ajo-ledger export group.json
+ajo-ledger record group.json updated.json "Member A" 2 700 2026-02-02
+ajo-ledger balances updated.json 2
+ajo-ledger import updated.json | ajo-ledger export copy.json
+```
+
+`export NEW` validates a JSON group from standard input and saves it.
+`import FILE` validates a saved group and prints its JSON. Both check the
+group and each contribution against the ledger rules. Use string member
+names and an array of contributions (empty for a new group). Unknown fields
+are rejected. `cycleDays` defaults to 30.
+
+`record FILE NEW MEMBER CYCLE AMOUNT_KOBO [DATE]` writes a **new** snapshot.
+Supply a positive integer cycle and amount in kobo, and optionally an ISO
+date. Neither `record` nor `export` overwrites a file. `balances FILE CYCLE`
+prints JSON: Member A above still owes 300 kobo in cycle 2. Files are plain
+text; keep private groups out of version control.
+
 ## Stellar anchoring, explained
 
 A Stellar transaction memo can carry a 32-byte hash (`MEMO_HASH`). Our ledger
@@ -96,7 +120,7 @@ free via [Horizon testnet](https://horizon-testnet.stellar.org) and
 - [ ] WhatsApp-friendly cycle summary export (text members can forward)
 - [ ] Hausa / Pidgin summary strings
 - [ ] Member acknowledgment signatures per cycle
-- [ ] JSON import/export + CLI for real groups
+- [x] JSON import/export + CLI for real groups
 
 ## Contributing
 
